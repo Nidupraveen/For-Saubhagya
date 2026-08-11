@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For සෞභාග්‍යා 💌</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala",sans-serif;background:#0f0f16;color:#fff;min-height:100%}
+  body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,120,160,.18), transparent 34%),
+      radial-gradient(circle at 80% 10%, rgba(180,120,255,.14), transparent 30%),
+      linear-gradient(145deg,#0d0d14,#15101a 55%,#0d0d14);
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(30px);opacity:.25;pointer-events:none;animation:float 8s ease-in-out infinite}
+  .o1{width:180px;height:180px;background:#ff6f9f;left:-60px;top:10%}
+  .o2{width:220px;height:220px;background:#8e7dff;right:-80px;bottom:8%;animation-delay:2s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+  .wrap{width:min(92%,620px);margin:0 auto;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 0}
+  .card{
+    width:100%;
+    background:rgba(255,255,255,.075);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:30px 24px;
+    box-shadow:0 20px 70px rgba(0,0,0,.38);
+  }
+  .screen{display:none;animation:fade .45s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .tiny{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ff9cbc;font-weight:700}
+  h1{font-size:clamp(30px,8vw,52px);line-height:1.08;margin:10px 0 14px}
+  h2{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:8px 0 12px}
+  p{color:#ddd7e2;line-height:1.7;font-size:16px}
+  .heart{font-size:50px;margin-bottom:8px;filter:drop-shadow(0 0 18px rgba(255,80,130,.45))}
+  .btn{
+    width:100%;border:0;border-radius:16px;padding:15px 18px;margin-top:14px;
+    font-size:16px;font-weight:800;cursor:pointer;color:#1a1115;
+    background:linear-gradient(135deg,#ff9cbc,#ffd0de);
+    box-shadow:0 10px 25px rgba(255,120,160,.22);
+  }
+  .btn.secondary{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.14)}
+  .options{display:grid;gap:11px;margin-top:18px}
+  .option{
+    width:100%;text-align:left;padding:14px 15px;border-radius:15px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
+    color:#fff;font-size:15px;cursor:pointer;transition:.2s ease;
+  }
+  .option:hover,.option.selected{transform:translateY(-1px);background:rgba(255,150,185,.15);border-color:rgba(255,160,190,.55)}
+  .input{
+    width:100%;margin-top:16px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.13);
+    background:rgba(0,0,0,.18);color:#fff;font-size:15px;outline:none;
+  }
+  .input:focus{border-color:#ff9cbc}
+  .progress{height:6px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;margin-bottom:24px}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,#ff7da8,#d99cff);transition:.3s}
+  .note{font-size:13px;color:#bfb7c6;margin-top:14px}
+  .answers{background:rgba(255,255,255,.055);padding:15px;border-radius:15px;line-height:1.7;color:#ddd}
+  .sig{margin-top:18px;font-weight:800;color:#ffc1d5}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<div class="wrap">
+  <main class="card">
+    <section class="screen active" id="start">
+      <div class="heart">💌</div>
+      <div class="tiny">A little page for you</div>
+      <h1>සෞභාග්‍යා, මේක ඔයාට 🤍</h1>
+      <p>මට ඔයාගෙන් පොඩි ප්‍රශ්න ටිකක් අහන්න ඕන වුණා. ඔයාට හිතෙන විදියටම උත්තර දෙන්න. කිසිම pressure එකක් නෑ.</p>
+      <button class="btn" onclick="go(1)">පටන් ගමු ✨</button>
+    </section>
+
+    <section class="screen" id="q1">
+      <div class="progress"><div class="bar" style="width:25%"></div></div>
+      <div class="tiny">Question 01 / 04</div>
+      <h2>ඔයාට කොල්ලෙක් ඉන්නවද?</h2>
+      <div class="options">
+        <button class="option" onclick="pick(1,'ඔව්',this)">ඔව්</button>
+        <button class="option" onclick="pick(1,'නෑ',this)">නෑ</button>
+        <button class="option" onclick="pick(1,'ඒකට උත්තර දෙන්න කැමති නෑ',this)">ඒකට උත්තර දෙන්න කැමති නෑ</button>
+      </div>
+      <button class="btn" onclick="next(1)">ඊළඟට →</button>
+    </section>
+
+    <section class="screen" id="q2">
+      <div class="progress"><div class="bar" style="width:50%"></div></div>
+      <div class="tiny">Question 02 / 04</div>
+      <h2>ඔයා හිතන්නෙ මං කොහොම කොල්ලෙක් කියලද?</h2>
+      <textarea class="input" id="a2" rows="4" placeholder="ඔයාට හිතෙන විදියට ලියන්න..."></textarea>
+      <button class="btn" onclick="next(2)">ඊළඟට →</button>
+    </section>
+
+    <section class="screen" id="q3">
+      <div class="progress"><div class="bar" style="width:75%"></div></div>
+      <div class="tiny">Question 03 / 04</div>
+      <h2>ඔයා මං ගැන කොච්චරක් දන්නවද?</h2>
+      <div class="options">
+        <button class="option" onclick="pick(3,'ගොඩක් දන්නවා',this)">ගොඩක් දන්නවා 😄</button>
+        <button class="option" onclick="pick(3,'ටිකක් දන්නවා',this)">ටිකක් දන්නවා 🙂</button>
+        <button class="option" onclick="pick(3,'වැඩිය දන්නෙ නෑ',this)">වැඩිය දන්නෙ නෑ 😅</button>
+        <button class="option" onclick="pick(3,'තව දැනගන්න කැමතියි',this)">තව දැනගන්න කැමතියි 👀</button>
+      </div>
+      <button class="btn" onclick="next(3)">ඊළඟට →</button>
+    </section>
+
+    <section class="screen" id="q4">
+      <div class="progress"><div class="bar" style="width:100%"></div></div>
+      <div class="tiny">Final Question</div>
+      <h2>මං ඔයාගෙන් යාලුවෙන්න ඇහුවොත් ඔයා මොකක්ද කියන්නෙ?</h2>
+      <div class="options">
+        <button class="option" onclick="pick(4,'ඔව් ❤️',this)">ඔව් ❤️</button>
+        <button class="option" onclick="pick(4,'හිතලා බලන්න ඕන 🙈',this)">හිතලා බලන්න ඕන 🙈</button>
+        <button class="option" onclick="pick(4,'අපි තව ටිකක් කතා කරමු 🙂',this)">අපි තව ටිකක් කතා කරමු 🙂</button>
+        <button class="option" onclick="pick(4,'නෑ',this)">නෑ</button>
+      </div>
+      <button class="btn" onclick="finish()">උත්තර ටික බලන්න 💌</button>
+    </section>
+
+    <section class="screen" id="final">
+      <div class="heart">🤍</div>
+      <div class="tiny">From නිදීෂ්</div>
+      <h2>සෞභාග්‍යා, මට ඔයාට කියන්න දෙයක් තිබුණා.</h2>
+      <p>මම ඔයාට කැමතියි. ඒක නිසා තමයි මේ විදියට ටිකක් වෙනස් විදියකට කියන්න හිතුණේ. ඔයාගේ උත්තරය මොකක් වුණත් ඒක මම respect කරනවා.</p>
+      <div class="answers" id="summary"></div>
+      <button class="btn" onclick="sendWhatsApp()">WhatsApp එකෙන් මට යවන්න 💚</button>
+      <button class="btn secondary" onclick="restart()">ආයෙ බලන්න</button>
+      <div class="note">Button එක ඔබද්දී WhatsApp open වෙලා ඔයා තෝරපු උත්තර message එකක් විදියට සූදානම් වෙයි. Send කරන්න කලින් ඒක ඔයාට බලන්නත් පුළුවන්.</div>
+      <div class="sig">— නිදීෂ්</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const ans = {1:"",2:"",3:"",4:""};
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(n){ show('q'+n); }
+function pick(q,val,el){
+  ans[q]=val;
+  el.parentElement.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function next(q){
+  if(q===1 && !ans[1]) return alert("එකක් තෝරන්න 😊");
+  if(q===2){
+    const v=document.getElementById('a2').value.trim();
+    if(!v) return alert("පොඩි උත්තරයක් ලියන්න 😊");
+    ans[2]=v;
+  }
+  if(q===3 && !ans[3]) return alert("එකක් තෝරන්න 😊");
+  show('q'+(q+1));
+}
+function finish(){
+  if(!ans[4]) return alert("එකක් තෝරන්න 😊");
+  const s =
+    "1. ඔයාට කොල්ලෙක් ඉන්නවද? — " + ans[1] + "<br>" +
+    "2. මං කොහොම කොල්ලෙක්ද? — " + escapeHtml(ans[2]) + "<br>" +
+    "3. මං ගැන කොච්චරක් දන්නවද? — " + ans[3] + "<br>" +
+    "4. මං යාලුවෙන්න ඇහුවොත්? — " + ans[4];
+  document.getElementById('summary').innerHTML=s;
+  show('final');
+}
+function escapeHtml(str){
+  return str.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+function sendWhatsApp(){
+  const phone = "94766937153";
+  const message =
+`💌 සෞභාග්‍යාගේ උත්තර
+
+1. ඔයාට කොල්ලෙක් ඉන්නවද?
+${ans[1]}
+
+2. ඔයා හිතන්නෙ මං කොහොම කොල්ලෙක් කියලද?
+${ans[2]}
+
+3. ඔයා මං ගැන කොච්චරක් දන්නවද?
+${ans[3]}
+
+4. මං ඔයාගෙන් යාලුවෙන්න ඇහුවොත් ඔයා මොකක්ද කියන්නෙ?
+${ans[4]}
+
+— මේ උත්තර නිදීෂ්ට 💌`;
+  window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+function restart(){
+  ans[1]=ans[2]=ans[3]=ans[4]="";
+  document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+  document.getElementById('a2').value="";
+  show('start');
+}
+</script>
+</body>
+</html>
